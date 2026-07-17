@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Machine Details | Jaibhole Packaging</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+  <div class="logo">Jaibhole Packaging</div>
+  <nav class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="products.html">Products</a>
+    <a href="cart.html" class="cart-btn">Cart 🛒</a>
+  </nav>
+</header>
+
+<section class="product-detail" id="product-detail"></section>
+
+<footer>
+  <p>© 2025 Jaibhole Packaging</p>
+</footer>
+
+<script>
+ 
+
+const allProducts = [
+  { id:1001, name:"Automatic Pouch Packing Machine", price:125000, desc:"Fully automatic machine used for food & FMCG products.", capacity:"30–60 pouches/min", power:"1.5 HP", material:"SS 304" },
+  { id:1002, name:"Liquid Pouch Packing Machine", price:135000, desc:"Used for water, milk, oil & liquid products.", capacity:"40–80 pouches/min", power:"2 HP", material:"SS 304" },
+  { id:1003, name:"Granule Pouch Packing Machine", price:180000, desc:"Perfect for granulated items like sugar & tea.", capacity:"30–70 pouches/min", power:"2 HP", material:"SS 304" },
+  { id:1004, name:"Powder Pouch Packing Machine", price:165000, desc:"Used for spice powders and detergents.", capacity:"25–60 pouches/min", power:"2 HP", material:"SS 304" },
+  { id:1005, name:"Multi-Track Pouch Packing Machine", price:450000, desc:"High-speed machine for sachet production.", capacity:"200+ sachets/min", power:"3 HP", material:"SS 304" },
+  { id:1006, name:"Center Seal Pouch Packing Machine", price:95000, desc:"Entry-level pouch packing solution.", capacity:"20–40 pouches/min", power:"1 HP", material:"MS / SS" }
+];
+
+const params = new URLSearchParams(window.location.search);
+const productId = Number(params.get("id"));
+const product = allProducts.find(p => p.id === productId);
+const box = document.getElementById("product-detail");
+
+if (!product) {
+  box.innerHTML = "<p>Product not found</p>";
+} else {
+  box.innerHTML = `
+    <h2>${product.name}</h2>
+    <p class="price">₹${product.price.toLocaleString("en-IN")}</p>
+    <p>${product.desc}</p>
+
+    <table class="specs">
+      <tr><td>Capacity</td><td>${product.capacity}</td></tr>
+      <tr><td>Power</td><td>${product.power}</td></tr>
+      <tr><td>Body Material</td><td>${product.material}</td></tr>
+    </table>
+
+    <button class="add-cart-btn" onclick="addToCart({
+      id:${product.id},
+      name:'${product.name}',
+      price:${product.price}
+    })">Add to Cart</button>
+  `;
+}
+
+
+</script>
+
+<script src="cart.js"></script>
+
+<script>
+window.addEventListener("scroll", () => {
+  const navbar = document.querySelector(".navbar");
+
+  if (window.scrollY > 60) {
+    navbar.classList.add("scrolled");
+  } else {
+    navbar.classList.remove("scrolled");
+  }
+});
+</script>
+
+
+</body>
+</html>

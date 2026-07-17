@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Cart | Jaibhole Packaging</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body onload="displayCart()">
+
+<header class="navbar">
+  <div class="logo">Jaibhole Packaging</div>
+
+  <nav class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="products.html">Products</a>
+    <a href="admin-login.html">Admin</a>
+    <a href="cart.html" class="cart-btn">Cart 🛒</a>
+  </nav>
+</header>
+
+<section class="cart-container">
+  <div class="cart-left">
+    <h2>Your Cart</h2>
+    <div id="cart-items"></div>
+  </div>
+
+  <div class="cart-right">
+    <h3>Total</h3>
+    <p id="cart-total">₹0</p>
+    <button class="checkout-btn" onclick="payNow()">
+      Proceed to Checkout
+    </button>
+  </div>
+</section>
+
+
+<script src="cart.js"></script>
+</body>
+</html>

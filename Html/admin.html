@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin | Jaibhole Packaging</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+  <div class="logo">Jaibhole Packaging</div>
+  <nav class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="products.html">Products</a>
+    <a href="admin.html">Admin</a>
+    <a href="cart.html" class="cart-btn">Cart 🛒</a>
+  </nav>
+</header>
+
+<!-- LOGIN CHECK -->
+<script>
+if (localStorage.getItem("adminLoggedIn") !== "true") {
+  window.location.href = "admin-login.html";
+}
+</script>
+
+<!-- ADMIN PANEL -->
+<div class="admin-container">
+
+  <h1 class="admin-title">Admin Panel</h1>
+
+  <!-- ADD PRODUCT -->
+  <div class="admin-card">
+    <h3>Add New Product</h3>
+<form id="addProductForm" class="admin-form">
+  <input type="text" id="name" placeholder="Product Name" required>
+  <input type="number" id="price" placeholder="Price" required>
+  <textarea id="desc" placeholder="Description"></textarea>
+  <input type="file" id="image" accept="image/*">
+
+  <button type="submit" class="admin-btn">Add Product</button>
+</form>
+
+  </div>
+
+  <!-- EXISTING PRODUCTS -->
+  <div class="admin-card">
+    <h3>Existing Products</h3>
+    <div id="product-list"></div>
+  </div>
+
+  <!-- LOGOUT -->
+  <button class="logout-btn" onclick="logout()">Logout</button>
+
+</div>
+
+<!-- ADMIN LOGIC -->
+<script src="admin.js"></script>
+
+</body>
+</html>

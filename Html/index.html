@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Jaibhole Packaging</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<header class="navbar">
+  <div class="logo">Jaibhole Packaging</div>
+ 
+  <nav class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="products.html">Products</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+    <a href="cart.html" class="cart-btn">Cart 🛒</a>
+    <a href="admin-login.html">Admin</a>
+    
+
+  </nav>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <h1>Reliable Packaging Machines<br>for Every Industry</h1>
+  <p>High-performance machines for liquid, pouch & granule packaging</p>
+  <a href="products.html" class="btn-primary">Explore Machines</a>
+</section>
+
+<!-- ================= CATEGORIES ================= -->
+<section class="categories">
+  <h2>Machine Categories</h2>
+  <div class="category-grid">
+    <div class="category-card">Liquid Packaging</div>
+    <div class="category-card">Pouch Packing</div>
+    <div class="category-card">Granule Packing</div>
+    <div class="category-card">Automatic Machines</div>
+  </div>
+</section>
+
+<!-- ================= FEATURED MACHINES ================= -->
+<section class="products">
+  <h2>Featured Machines</h2>
+  <div class="product-grid" id="home-products"></div>
+</section>
+
+<!-- ================= WHY US ================= -->
+<section class="why-us">
+  <h2>Why Choose Jaibhole Packaging?</h2>
+  <ul>
+    <li>✔ Industrial-grade machines</li>
+    <li>✔ Competitive pricing</li>
+    <li>✔ Nationwide support</li>
+    <li>✔ Trusted by manufacturers</li>
+  </ul>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section id="about" class="about-section">
+  <h2>About Jaibhole Packaging</h2>
+  <p>
+    Jaibhole Packaging is a trusted manufacturer and supplier of
+    high-quality packaging machines including pouch packing,
+    liquid filling, and granule packaging solutions.
+  </p>
+  <p>
+    We focus on reliability, efficiency, and long-term customer support
+    for small to large-scale industries.
+  </p>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact" class="contact-section">
+  <h2>Contact Us</h2>
+  <p><strong>📍 Address:</strong> Faridabad, Haryana, India</p>
+  <p><strong>📞 Phone:</strong> +91 9XXXXXXXXX</p>
+  <p><strong>✉️ Email:</strong> info@jaibholepackaging.com</p>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <p>© 2025 Jaibhole Packaging. All Rights Reserved.</p>
+</footer>
+
+<!-- ================= FEATURED MACHINES SCRIPT (ONLY ONE) ================= -->
+<script>
+(function () {
+  const box = document.getElementById("home-products");
+  if (!box) return;
+
+  const featuredMachines = [
+    {
+      id: 1001,
+      name: "Automatic Pouch Packing Machine",
+      price: 125000,
+      img: "images/pouch-automatic.jpg",
+      details: [
+        "Automation: Fully Automatic",
+        "Capacity: 30–60 pouches/min",
+        "Application: Snacks, FMCG, Food",
+        "Pouch Type: Center Seal",
+        "Power: 1.5 HP",
+        "Body: SS 304"
+      ]
+    },
+    {
+      id: 1002,
+      name: "Liquid Pouch Packing Machine",
+      price: 135000,
+      img: "images/pouch-liquid.jpg",
+      details: [
+        "Automation: Automatic",
+        "Capacity: 40–80 pouches/min",
+        "Application: Water, Milk, Oil",
+        "Seal Type: 3/4 Side",
+        "Power: 2 HP",
+        "Body: SS 304"
+      ]
+    },
+    {
+      id: 1003,
+      name: "Granule Pouch Packing Machine",
+      price: 180000,
+      img: "images/pouch-granule.jpg",
+      details: [
+        "Automation: Automatic",
+        "Capacity: 30–70 pouches/min",
+        "Application: Tea, Sugar, Pulses",
+        "Filling System: Cup / Weigher",
+        "Power: 2 HP",
+        "Body: SS 304"
+      ]
+    },
+    {
+      id: 1005,
+      name: "Multi-Track Pouch Packing Machine",
+      price: 450000,
+      img: "images/pouch-multitrack.jpg",
+      details: [
+        "Automation: Fully Automatic",
+        "Capacity: 200+ sachets/min",
+        "Application: Ketchup, Shampoo",
+        "Tracks: 4–8 Lanes",
+        "Power: 3 HP",
+        "Body: SS 304"
+      ]
+    }
+  ];
+
+  featuredMachines.forEach(m => {
+    box.innerHTML += `
+      <div class="product-card">
+        <img src="${m.img}" alt="${m.name}" class="product-img">
+
+        <h3>${m.name}</h3>
+
+        <ul class="machine-specs">
+          ${m.details.map(d => `<li>✔ ${d}</li>`).join("")}
+        </ul>
+
+        <span class="price">
+          ₹${Number(m.price).toLocaleString("en-IN")}
+        </span>
+
+        <div class="product-actions">
+          <a href="product.html?id=${m.id}" class="btn-link">
+            View Details
+          </a>
+          <button onclick="addToCart({
+            id: ${m.id},
+            name: '${m.name}',
+            price: ${m.price}
+          })">
+            Add to Cart
+          </button>
+        </div>
+      </div>
+    `;
+  });
+})();
+</script>
+
+<!-- CART -->
+<script src="cart.js"></script>
+
+<script>
+window.addEventListener("scroll", () => {
+  const navbar = document.querySelector(".navbar");
+
+  if (window.scrollY > 60) {
+    navbar.classList.add("scrolled");
+  } else {
+    navbar.classList.remove("scrolled");
+  }
+});
+</script>
+
+
+</body>
+</html>
